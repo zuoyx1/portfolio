@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuo Yuxiang's Vibe Coding Portfolio · Game / Blender / AIGC</title>
+<meta name="description" content="用 Vibe Coding 完成的游戏、Blender 建模与 AIGC 视频作品展示。">
+<style>
+:root{
+  --bg:#0b0c0e; --bg2:#121418; --line:#24272d; --fg:#ecebe7; --mute:#9a9ca3; --dim:#6b6e76;
+  --acc:#e8a33d; --acc2:#d9532b;
+  --sans:"Inter","PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  --w:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;height:60px;display:flex;align-items:center;
+  background:linear-gradient(#0b0c0ecc,#0b0c0e00);backdrop-filter:blur(8px);transition:background .3s}
+nav.solid{background:#0b0c0ef0;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+.logo{font-family:var(--mono);font-size:14px;letter-spacing:.12em;color:var(--fg)}
+.logo b{color:var(--acc)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--mute)}
+nav ul a:hover,nav ul a.on{color:var(--fg)}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0c0ed0 0%,#0b0c0e80 38%,#0b0c0e00 65%),linear-gradient(180deg,#0b0c0e55 0%,#0b0c0e10 40%,#0b0c0ee8 88%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:9vh;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--acc);text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6.4vw,88px);line-height:1.1;margin:18px 0 20px;letter-spacing:.02em}
+.hero p{max-width:640px;color:#cfd0cc;font-size:17px}
+.stats{display:flex;gap:44px;margin-top:40px;flex-wrap:wrap}
+.stats div{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.1em}
+.stats b{display:block;font-family:var(--serif);font-size:34px;color:var(--fg);letter-spacing:0;font-weight:600}
+
+/* section heads */
+section{padding:120px 0 40px}
+.shead{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:end;margin-bottom:56px;border-bottom:1px solid var(--line);padding-bottom:28px}
+.shead .num{font-family:var(--mono);color:var(--acc);font-size:13px;letter-spacing:.2em;grid-row:span 2;align-self:start;padding-top:12px}
+.shead h2{font-family:var(--serif);font-size:clamp(32px,4vw,52px);line-height:1.15;font-weight:700}
+.shead p{color:var(--mute);max-width:720px}
+
+/* project block */
+.proj{margin-bottom:110px}
+.ptitle{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.ptitle .idx{font-family:var(--mono);color:var(--dim);font-size:13px}
+.ptitle h3{font-family:var(--serif);font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.2}
+.ptitle .en{font-family:var(--mono);color:var(--mute);font-size:13px;letter-spacing:.08em}
+.lead{color:#c7c8c4;max-width:820px;margin-bottom:22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tags span{font-size:12px;font-family:var(--mono);color:var(--mute);border:1px solid var(--line);padding:3px 10px;border-radius:99px}
+
+.player{position:relative;background:#000;border:1px solid var(--line);overflow:hidden;border-radius:6px}
+.player video{width:100%;height:auto}
+.cap{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:10px;letter-spacing:.04em}
+.cap b{color:var(--acc);font-weight:500}
+
+.split{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;margin-top:28px;align-items:start}
+.facts{border-top:1px solid var(--line)}
+.facts dl{display:grid;grid-template-columns:88px 1fr;border-bottom:1px solid var(--line);padding:13px 0;font-size:14px}
+.facts dt{color:var(--dim);font-family:var(--mono);font-size:12px;padding-top:2px}
+.facts dd{color:#d4d5d1}
+
+.banner{aspect-ratio:21/9;overflow:hidden;border-radius:6px;cursor:zoom-in;position:relative}
+.banner img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.banner:hover img{transform:scale(1.03)}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.grid figure{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:4px;cursor:zoom-in;background:var(--bg2)}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .3s;opacity:.92}
+.grid figure:hover img{transform:scale(1.05);opacity:1}
+.grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 7px;font-size:12px;color:#e4e4e0;
+  background:linear-gradient(transparent,#000b);opacity:0;transition:opacity .3s}
+.grid figure:hover figcaption{opacity:1}
+
+.uivid{position:relative}
+.uivid .player{aspect-ratio:16/10}.uivid video{width:100%;height:100%;object-fit:cover}
+.uivid .badge{position:absolute;top:12px;left:12px;z-index:2;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  background:#000a;border:1px solid #ffffff22;padding:4px 9px;border-radius:3px;color:#ddd}
+.uivid .badge i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc2);margin-right:7px;vertical-align:1px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* games */
+.game .player{aspect-ratio:16/9}
+.game .player video{height:100%;object-fit:cover}
+
+/* AIGC */
+.bdo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bdo .cell{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#000;cursor:pointer}
+.bdo video{width:100%;height:100%;object-fit:cover}
+.bdo .cell span{position:absolute;left:10px;bottom:8px;font-family:var(--mono);font-size:11px;color:#fffc;letter-spacing:.12em;text-shadow:0 1px 4px #000}
+.bdo .cell:first-child{grid-column:span 2;grid-row:span 2}
+.beasts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:40px}
+.beasts figure{cursor:zoom-in}
+.beasts img{aspect-ratio:16/9;object-fit:cover;border-radius:4px;width:100%}
+.beasts figcaption{font-family:var(--serif);font-size:15px;margin-top:8px;text-align:center;color:#d8d8d3}
+.subh{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--mute);margin:56px 0 16px;text-transform:uppercase}
+
+footer{border-top:1px solid var(--line);padding:56px 0 70px;margin-top:60px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:100;background:#000e;display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+#lb.on{display:flex}
+#lb img,#lb video{max-width:100%;max-height:86vh;border-radius:4px;box-shadow:0 20px 80px #000}
+#lb .t{position:absolute;bottom:3vh;left:0;right:0;text-align:center;color:#ccc;font-size:14px}
+#lb button{position:absolute;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;opacity:.7;padding:10px 18px}
+#lb button:hover{opacity:1}
+#lb .x{top:12px;right:12px}#lb .p{left:6px;top:50%;transform:translateY(-50%)}#lb .n{right:6px;top:50%;transform:translateY(-50%)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  nav ul{gap:16px}
+  .split{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .bdo{grid-template-columns:repeat(2,1fr)}
+  .beasts{grid-template-columns:repeat(3,1fr)}
+  .shead{grid-template-columns:1fr}.shead .num{grid-row:auto;padding:0}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top"><b>◆</b> VIBE&nbsp;CODING&nbsp;WORKS</a>
+  <ul>
+    <li><a href="#games">游戏</a></li>
+    <li><a href="#blender">Blender</a></li>
+    <li><a href="#aigc">AIGC</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <video src="media/hero_loop.mp4" poster="media/homeward_promo.jpg" autoplay muted loop playsinline></video>
+  <div class="wrap">
+    <div class="eyebrow">Zuo Yuxiang's Portfolio · 2026</div>
+    <h1>用自然语言<br>做出来的游戏、模型与影像</h1>
+    <p>这里的每一件作品都通过 Vibe Coding 完成：我负责构想、审美判断和反复验收，AI 负责把想法变成代码、几何和画面。两款可以直接在浏览器里玩的 WebGL 游戏，四套 Blender 工程，以及一组《山海经》巨物美学短片。</p>
+    <div class="stats">
+      <div><b>2</b>WEBGL 游戏</div>
+      <div><b>4</b>BLENDER 工程</div>
+      <div><b>9</b>AIGC 短片</div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= GAMES ================= -->
+<section id="games"><div class="wrap">
+  <div class="shead reveal">
+    <div class="num">01 /</div>
+    <h2>Game</h2>
+    <p>Three.js + WebGL 2，构建为单个 HTML 文件，断网双击即可游玩。下面是游戏内实录画面。</p>
+  </div>
+
+  <article class="proj game reveal">
+    <div class="ptitle"><span class="idx">G-01</span><h3>3D 航行小游戏</h3><span class="en">HOMEWARD</span></div>
+    <p class="lead"> demo 是一段单人驾驶的短航程：出发时一条 4.5 米的大白鲨从右前方横过，终点是灯塔下的栈桥。海面、岸线、喷溅、跟随相机和声音都在实时引擎里程序生成，船、人物、鲨鱼则在 Blender 中建模后导入。</p>
+    <div class="tags"><span>Three.js</span><span>WebGL 2</span><span>程序化海面</span><span>合成音效</span><span>单文件离线</span><span>Blender 资产</span></div>
+    <div class="player"><video src="media/homeward_promo.mp4" poster="media/homeward_promo.jpg" controls preload="metadata" playsinline></video></div>
+    <div class="cap"><b>▶ 宣传片</b> · 无界面实机录制 · 1080p · 24 秒</div>
+  </article>
+
+  <article class="proj game reveal">
+    <div class="ptitle"><span class="idx">G-02</span><h3>滑雪小游戏</h3><span class="en">ALTAI AFTERGLOW</span></div>
+    <p class="lead"> demo 展示了游戏主角沿将军山的落日雪道下滑，坐下后还能拖动镜头看河谷落日。雪道、树林、角色、雪板与滑行动作全部实时渲染，音乐和风雪声由程序合成，支持键盘与触屏。</p>
+    <div class="tags"><span>Three.js</span><span>WebGL 2</span><span>角色换装</span><span>轨迹导出</span><span>触屏适配</span><span>Unity 工程导出</span></div>
+    <div class="player"><video src="media/ski_play.mp4" poster="media/ski_play.jpg" controls preload="metadata" playsinline></video></div>
+    <div class="cap"><b>▶ 试玩实录</b> · 游戏内逐帧录制 · 19 秒</div>
+  </article>
+</div></section>
+
+<!-- ================= BLENDER ================= -->
+<section id="blender"><div class="wrap">
+  <div class="shead reveal">
+    <div class="num">02 /</div>
+    <h2>Blender 建模</h2>
+    <p>每个项目给出两种视角：<b style="color:var(--fg)">渲染成片</b>，看最终效果；<b style="color:var(--fg)">Blender 界面实录</b>，在材质预览下 360° 环绕模型，看到的是真实的工程文件，而非后期合成。</p>
+  </div>
+
+  <!-- Porsche -->
+  <article class="proj reveal" data-set="porsche">
+    <div class="ptitle"><span class="idx">B-01</span><h3>Porsche 963 · 50 号涂装研究</h3><span class="en">LMDh STUDY</span></div>
+    <p class="lead">根据三视图重新建模的耐力赛原型车：白色翻边前翼子板、细灯带、红色放射条纹和连续尾灯。九个预设机位覆盖整车、尾翼、轮组与座舱；座舱盖可升起，露出方向盘、换挡灯与仪表。</p>
+    <div class="tags"><span>Cycles</span><span>9 机位</span><span>可拆看座舱</span><span>Blender 4.5 LTS</span></div>
+    <div class="banner" data-lb><img src="media/img/porsche_01_Hero.jpg" alt="Porsche 963 主视图" loading="lazy"></div>
+    <div class="split">
+      <div class="uivid"><div class="badge"><i></i>BLENDER 界面 · 360°</div><div class="player"><video class="auto" src="media/ui_porsche.mp4" poster="media/ui_porsche.jpg" muted loop playsinline preload="none"></video></div></div>
+      <div class="facts">
+        <dl><dt>工程</dt><dd>Porsche_963_50.blend</dd></dl>
+        <dl><dt>渲染</dt><dd>Cycles · 2400 × 1170 · 64 采样</dd></dl>
+        <dl><dt>结构</dt><dd>车壳、前鼻灯组、碳纤维底板、侧门、后肩、背鳍进气、尾翼、扩散器分集合管理</dd></dl>
+        <dl><dt>说明</dt><dd>外观研究，非原厂 CAD；50 为参考图中的创作编号</dd></dl>
+      </div>
+    </div>
+    <div class="grid">
+      <figure><img src="media/img/porsche_02_Aft.jpg" loading="lazy" alt=""><figcaption>后三分之四 · 尾灯与扩散器</figcaption></figure>
+      <figure><img src="media/img/porsche_04_Front.jpg" loading="lazy" alt=""><figcaption>正前</figcaption></figure>
+      <figure><img src="media/img/porsche_05_Rear.jpg" loading="lazy" alt=""><figcaption>正后</figcaption></figure>
+      <figure><img src="media/img/porsche_06_Plan.jpg" loading="lazy" alt=""><figcaption>俯视</figcaption></figure>
+      <figure><img src="media/img/porsche_07_Wheel.jpg" loading="lazy" alt=""><figcaption>轮组特写</figcaption></figure>
+      <figure><img src="media/img/porsche_08_Prow.jpg" loading="lazy" alt=""><figcaption>车鼻与灯带</figcaption></figure>
+      <figure><img src="media/img/porsche_09_Driver.jpg" loading="lazy" alt=""><figcaption>座舱 · 方向盘与仪表</figcaption></figure>
+      <figure><img src="media/img/porsche_01_Hero.jpg" loading="lazy" alt=""><figcaption>Pit lane 主视图</figcaption></figure>
+    </div>
+  </article>
+
+  <!-- RB20 -->
+  <article class="proj reveal" data-set="rb20">
+    <div class="ptitle"><span class="idx">B-02</span><h3>RB20 · 2024 赛季初外观习作</h3><span class="en">F1 STUDY</span></div>
+    <p class="lead">一台不依赖外部贴图、字库和插件的 F1 赛车工程。涂装图案是随曲面排布的独立网格，而非贴片照片；整车按车体、空力套件、机械结构、车轮、驾驶舱、涂装六个分组组织，隐藏轮罩即可看到轮圈、制动盘与卡钳。</p>
+    <div class="tags"><span>Cycles</span><span>网格化涂装</span><span>资产化集合</span><span>零外部依赖</span></div>
+    <div class="banner" data-lb><img src="media/img/rb20_Hero.jpg" alt="RB20 主视图" loading="lazy"></div>
+    <div class="split">
+      <div class="uivid"><div class="badge"><i></i>BLENDER 界面 · 360°</div><div class="player"><video class="auto" src="media/ui_rb20.mp4" poster="media/ui_rb20.jpg" muted loop playsinline preload="none"></video></div></div>
+      <div class="facts">
+        <dl><dt>工程</dt><dd>RB20_Study.blend</dd></dl>
+        <dl><dt>资产</dt><dd>集合「RB20 CAR | 01」可直接追加到其他场景</dd></dl>
+        <dl><dt>轮组</dt><dd>四轮独立，Wheel spin 可旋转，前轮 Upright 可转向</dd></dl>
+        <dl><dt>摄影棚</dt><dd>STUDIO 灯光与 VIEWS 机位独立于车体</dd></dl>
+      </div>
+    </div>
+    <div class="grid">
+      <figure><img src="media/img/rb20_Rear.jpg" loading="lazy" alt=""><figcaption>低机位左后</figcaption></figure>
+      <figure><img src="media/img/rb20_Front.jpg" loading="lazy" alt=""><figcaption>正前</figcaption></figure>
+      <figure><img src="media/img/rb20_Side.jpg" loading="lazy" alt=""><figcaption>侧视</figcaption></figure>
+      <figure><img src="media/img/rb20_Top.jpg" loading="lazy" alt=""><figcaption>俯视</figcaption></figure>
+      <figure><img src="media/img/rb20_Nose.jpg" loading="lazy" alt=""><figcaption>车鼻与前翼</figcaption></figure>
+      <figure><img src="media/img/rb20_Plenum.jpg" loading="lazy" alt=""><figcaption>进气口与发动机盖</figcaption></figure>
+      <figure><img src="media/img/rb20_Brake.jpg" loading="lazy" alt=""><figcaption>制动特写</figcaption></figure>
+      <figure><img src="media/img/rb20_Cockpit.jpg" loading="lazy" alt=""><figcaption>驾驶舱</figcaption></figure>
+    </div>
+  </article>
+
+  <!-- Apex -->
+  <article class="proj reveal" data-set="apex">
+    <div class="ptitle"><span class="idx">B-03</span><h3>Apex 03 Endurance V4</h3><span class="en">MECHANICAL + DYNAMICS</span></div>
+    <p class="lead">一台原创虚构耐力赛车，外壳可拆：中置 V8 → 离合器壳 → 六速变速驱动桥 → 限滑差速器 → 后半轴，四轮双横臂、推杆、摇臂、弹簧减振和转向全部建出。配套的四轮动力学求解器把急刹、过弯、高/低抓地对比烘焙进时间线，另有 Bullet 刚体的路肩碰撞试验。</p>
+    <div class="tags"><span>机械总成</span><span>车辆动力学仿真</span><span>Bullet 刚体碰撞</span><span>逐轮遥测 CSV</span><span>Python 烘焙</span></div>
+    <div class="banner" data-lb><img src="media/img/apex_Corner_Pose.jpg" alt="Apex 03 过弯姿态" loading="lazy"></div>
+    <div class="split">
+      <div class="uivid"><div class="badge"><i></i>BLENDER 界面 · 360°</div><div class="player"><video class="auto" src="media/ui_apex.mp4" poster="media/ui_apex.jpg" muted loop playsinline preload="none"></video></div></div>
+      <div class="facts">
+        <dl><dt>工程</dt><dd>Mechanical / Dynamics / Impact Lab 三个 .blend</dd></dl>
+        <dl><dt>动力学</dt><dd>扭矩、档位、差速耦合、制动偏置与组合滑移上限</dd></dl>
+        <dl><dt>试验</dt><dd>直线急刹 · 定转向过弯 · 高抓地 A / 低抓地 B · 碰撞回放</dd></dl>
+        <dl><dt>实录</dt><dd>界面视频为拆壳视图，可见底盘与动力总成</dd></dl>
+      </div>
+    </div>
+    <div class="grid">
+      <figure><img src="media/img/apex_Brake_Pose.jpg" loading="lazy" alt=""><figcaption>急刹姿态</figcaption></figure>
+      <figure><img src="media/img/apex_Mechanical.jpg" loading="lazy" alt=""><figcaption>拆壳总览</figcaption></figure>
+      <figure><img src="media/img/apex_Front_Suspension.jpg" loading="lazy" alt=""><figcaption>前悬架 · 推杆与摇臂</figcaption></figure>
+      <figure><img src="media/img/apex_Rear_Transaxle.jpg" loading="lazy" alt=""><figcaption>后部 · V8 与变速驱动桥</figcaption></figure>
+      <figure><img src="media/img/apex_Mechanical_Plan.jpg" loading="lazy" alt=""><figcaption>机械俯视</figcaption></figure>
+      <figure><img src="media/img/apex_Apex03_V4_Cutaway.jpg" loading="lazy" alt=""><figcaption>剖视</figcaption></figure>
+      <figure><img src="media/img/apex_Impact_Pose.jpg" loading="lazy" alt=""><figcaption>路肩碰撞侧翻</figcaption></figure>
+      <figure><img src="media/img/apex_Apex03_Dynamics_AB.jpg" loading="lazy" alt=""><figcaption>同输入不同抓地 A/B 对比</figcaption></figure>
+    </div>
+    <div class="player" style="margin-top:10px"><video class="auto" src="media/apex_drift.mp4" poster="media/apex_drift.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="cap"><b>▶ 动态渲染</b> · Apex Drift · 4K 原片缩放</div>
+  </article>
+
+  <!-- Chang'an -->
+  <article class="proj reveal" data-set="changan">
+    <div class="ptitle"><span class="idx">B-04</span><h3>长安 · 天宝盛世</h3><span class="en">CHANG'AN, AD 750</span></div>
+    <p class="lead">把时间拨回公元 750 年前后：从明德门沿朱雀大街进城，转入西市，越过慈恩寺与曲江，最后登上大明宫含元殿。外郭十二门、一百多个里坊、街渠、宅院和关中地形都是真实三维几何，配一条 60 秒的导览时间线，并整理了坊名索引、史料依据和复原取舍说明。</p>
+    <div class="tags"><span>城市级场景</span><span>史料考据</span><span>里坊程序生成</span><span>大明宫</span><span>西市人物</span><span>昼夜光照</span></div>
+    <div class="banner" data-lb><img src="media/img/ca_Daming_01_Hanyuan.jpg" alt="含元殿" loading="lazy"></div>
+    <div class="split">
+      <div class="uivid"><div class="badge"><i></i>BLENDER 界面 · 360°</div><div class="player"><video class="auto" src="media/ui_changan.mp4" poster="media/ui_changan.jpg" muted loop playsinline preload="none"></video></div></div>
+      <div class="facts">
+        <dl><dt>工程</dt><dd>ChangAn_Tang750.blend（完整）/ ChangAn_Lite.blend（轻量）</dd></dl>
+        <dl><dt>范围</dt><dd>外郭城、皇城、大明宫、西市、慈恩寺、曲江、兴庆宫</dd></dl>
+        <dl><dt>导览</dt><dd>60 秒 · 24 fps · 8 个景点镜头</dd></dl>
+        <dl><dt>考据</dt><dd>历史依据分 A 直接支持 / B 类比取舍 / C 成景推拟</dd></dl>
+      </div>
+    </div>
+    <div class="grid">
+      <figure><img src="media/img/ca_city.jpg" loading="lazy" alt=""><figcaption>晨光 · 棋盘长安</figcaption></figure>
+      <figure><img src="media/img/ca_evening.jpg" loading="lazy" alt=""><figcaption>暮色 · 秦岭与宫城</figcaption></figure>
+      <figure><img src="media/img/ca_tower.jpg" loading="lazy" alt=""><figcaption>慈恩寺 · 雁塔</figcaption></figure>
+      <figure><img src="media/img/ca_wings.jpg" loading="lazy" alt=""><figcaption>含元殿 · 两翼</figcaption></figure>
+      <figure><img src="media/img/ca_qujiang.jpg" loading="lazy" alt=""><figcaption>曲江 · 池苑</figcaption></figure>
+      <figure><img src="media/img/ca_court.jpg" loading="lazy" alt=""><figcaption>兴庆宫 · 龙池</figcaption></figure>
+      <figure><img src="media/img/ca_depart.jpg" loading="lazy" alt=""><figcaption>明德门内 · 晨行</figcaption></figure>
+      <figure><img src="media/img/ca_market.jpg" loading="lazy" alt=""><figcaption>西市 · 市肆</figcaption></figure>
+      <figure><img src="media/img/ca_westmarket.jpg" loading="lazy" alt=""><figcaption>西市 · 街景与人物</figcaption></figure>
+      <figure><img src="media/img/ca_M02_West_Silk.jpg" loading="lazy" alt=""><figcaption>西市 · 丝帛铺</figcaption></figure>
+      <figure><img src="media/img/ca_M11_West_Lane.jpg" loading="lazy" alt=""><figcaption>西市 · 巷道</figcaption></figure>
+      <figure><img src="media/img/ca_M10_West_Crossing.jpg" loading="lazy" alt=""><figcaption>西市 · 十字街</figcaption></figure>
+      <figure><img src="media/img/ca_Daming_03_Danfeng.jpg" loading="lazy" alt=""><figcaption>大明宫 · 丹凤门</figcaption></figure>
+      <figure><img src="media/img/ca_Daming_07_Dais.jpg" loading="lazy" alt=""><figcaption>含元殿 · 龙尾道</figcaption></figure>
+      <figure><img src="media/img/ca_Daming_06_Eaves.jpg" loading="lazy" alt=""><figcaption>檐下斗拱与瓦当</figcaption></figure>
+      <figure><img src="media/img/ca_Daming_09_Threshold.jpg" loading="lazy" alt=""><figcaption>含元殿 · 殿门</figcaption></figure>
+    </div>
+  </article>
+</div></section>
+
+<!-- ================= AIGC ================= -->
+<section id="aigc"><div class="wrap">
+  <div class="shead reveal">
+    <div class="num">03 /</div>
+    <h2>AIGC · BDO</h2>
+    <p>以《山海经》异兽为母题的 AI 视频系列：在雾、崖与废土之间，一个渺小的人影直面遮天蔽日的巨兽。先定角色设定图，再逐镜生成动态。点击任一片段可全屏带声播放。</p>
+  </div>
+
+  <div class="bdo reveal">
+    <div class="cell" data-v="media/bdo_1.mp4"><video class="auto" src="media/bdo_1.mp4" poster="media/bdo_1.jpg" muted loop playsinline preload="none"></video><span>BDO · 01</span></div>
+    <div class="cell" data-v="media/bdo_2.mp4"><video class="auto" src="media/bdo_2.mp4" poster="media/bdo_2.jpg" muted loop playsinline preload="none"></video><span>BDO · 02</span></div>
+    <div class="cell" data-v="media/bdo_3.mp4"><video class="auto" src="media/bdo_3.mp4" poster="media/bdo_3.jpg" muted loop playsinline preload="none"></video><span>BDO · 03</span></div>
+    <div class="cell" data-v="media/bdo_4.mp4"><video class="auto" src="media/bdo_4.mp4" poster="media/bdo_4.jpg" muted loop playsinline preload="none"></video><span>BDO · 04</span></div>
+    <div class="cell" data-v="media/bdo_5.mp4"><video class="auto" src="media/bdo_5.mp4" poster="media/bdo_5.jpg" muted loop playsinline preload="none"></video><span>BDO · 05</span></div>
+    <div class="cell" data-v="media/bdo_6.mp4"><video class="auto" src="media/bdo_6.mp4" poster="media/bdo_6.jpg" muted loop playsinline preload="none"></video><span>BDO · 06</span></div>
+    <div class="cell" data-v="media/bdo_7.mp4"><video class="auto" src="media/bdo_7.mp4" poster="media/bdo_7.jpg" muted loop playsinline preload="none"></video><span>BDO · 07</span></div>
+    <div class="cell" data-v="media/bdo_8.mp4"><video class="auto" src="media/bdo_8.mp4" poster="media/bdo_8.jpg" muted loop playsinline preload="none"></video><span>BDO · 08</span></div>
+    <div class="cell" data-v="media/bdo_9.mp4"><video class="auto" src="media/bdo_9.mp4" poster="media/bdo_9.jpg" muted loop playsinline preload="none"></video><span>BDO · 09</span></div>
+  </div>
+
+  <div class="subh reveal">角色设定 · Concept</div>
+  <div class="beasts reveal" data-set="beasts">
+    <figure><img src="media/img/bdo_asset_1.jpg" loading="lazy" alt="鸾鸟"><figcaption>鸾鸟</figcaption></figure>
+    <figure><img src="media/img/bdo_asset_2.jpg" loading="lazy" alt="应龙"><figcaption>应龙</figcaption></figure>
+    <figure><img src="media/img/bdo_asset_3.jpg" loading="lazy" alt="白泽"><figcaption>白泽</figcaption></figure>
+    <figure><img src="media/img/bdo_asset_4.jpg" loading="lazy" alt="九尾狐"><figcaption>九尾狐</figcaption></figure>
+    <figure><img src="media/img/bdo_asset_5.jpg" loading="lazy" alt="穷奇"><figcaption>穷奇</figcaption></figure>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 · Vibe Coding 作品集</span>
+  <span>游戏 · Blender · AIGC —— 全部作品由人与 AI 协作完成</span>
+</div></footer>
+
+<div id="lb"><button class="x" aria-label="关闭">×</button><button class="p" aria-label="上一张">‹</button><button class="n" aria-label="下一张">›</button><div class="m"></div><div class="t"></div></div>
+
+<script>
+// nav state
+const nav=document.getElementById('nav'),links=[...nav.querySelectorAll('ul a')];
+addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>40);
+  let cur='';for(const a of links){const s=document.querySelector(a.hash);if(s.getBoundingClientRect().top<200)cur=a.hash}
+  links.forEach(a=>a.classList.toggle('on',a.hash===cur));},{passive:true});
+
+// reveal
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// autoplay muted loops only while visible
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+  if(e.isIntersecting){if(v.preload==='none')v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
+document.querySelectorAll('video.auto').forEach(v=>vo.observe(v));
+
+// lightbox
+const lb=document.getElementById('lb'),box=lb.querySelector('.m'),cap=lb.querySelector('.t');let list=[],at=0;
+function show(){const it=list[at];box.innerHTML='';
+  if(it.video){const v=document.createElement('video');v.src=it.src;v.controls=true;v.autoplay=true;v.loop=true;v.playsInline=true;box.append(v)}
+  else{const i=new Image();i.src=it.src;i.alt=it.cap||'';box.append(i)}
+  cap.textContent=it.cap||'';lb.querySelector('.p').style.display=lb.querySelector('.n').style.display=list.length>1?'':'none'}
+function open(l,i){list=l;at=i;show();lb.classList.add('on');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('on');box.innerHTML='';document.body.style.overflow=''}
+lb.querySelector('.x').onclick=close;
+lb.onclick=e=>{if(e.target===lb)close()};
+lb.querySelector('.p').onclick=()=>{at=(at-1+list.length)%list.length;show()};
+lb.querySelector('.n').onclick=()=>{at=(at+1)%list.length;show()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')close();if(e.key==='ArrowLeft')lb.querySelector('.p').click();if(e.key==='ArrowRight')lb.querySelector('.n').click()});
+
+document.querySelectorAll('[data-set]').forEach(set=>{
+  const figs=[...set.querySelectorAll('.banner img, figure img')];
+  const items=figs.map(img=>({src:img.src,cap:(img.closest('figure')?.querySelector('figcaption')?.textContent)||img.alt}));
+  figs.forEach((img,i)=>(img.closest('figure')||img.closest('.banner')).addEventListener('click',()=>open(items,i)));
+});
+const cells=[...document.querySelectorAll('.bdo .cell')];
+const vitems=cells.map(c=>({src:c.dataset.v,video:true,cap:c.querySelector('span').textContent}));
+cells.forEach((c,i)=>c.addEventListener('click',()=>open(vitems,i)));
+</script>
+</body>
+</html>
